@@ -1,0 +1,10 @@
+{
+  "name": "atmospheric-sounding-generator",
+  "version": "1.0.0",
+  "description": "Interactive NOAA/SPC-inspired atmospheric sounding generator for fun forecasting workflows.",
+  "type": "module",
+  "scripts": {
+    "check": "node --check app.js"
+  },
+  "private": true
+}

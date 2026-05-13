@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAWR Sounding Workstation</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">NOAA/SPC-inspired · Fun forecasting laboratory</p>
+        <h1>Atmospheric Sounding Generator</h1>
+      </div>
+      <div class="top-actions">
+        <button id="randomizeBtn" class="primary">Randomize Sounding</button>
+        <button id="presetBtn">Classic Supercell</button>
+        <button id="unitBtn">Units: Metric</button>
+        <button id="saveBtn">Save</button>
+        <label class="file-button">Load<input id="loadInput" type="file" accept="application/json"></label>
+        <button id="exportDataBtn">Export Data</button>
+        <button id="exportImageBtn">Export Image</button>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <section class="panel input-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Vertical Profile Inputs</h2>
+            <p>Every level and every parameter is editable. Derived fields can be overridden per level.</p>
+          </div>
+          <button id="addLevelBtn">+ Level</button>
+        </div>
+        <div class="table-wrap">
+          <table id="levelTable">
+            <thead>
+              <tr>
+                <th>Height <span data-unit="height">m</span></th>
+                <th>Pressure mb</th>
+                <th>Temp <span data-unit="temp">°C</span></th>
+                <th>Dew Pt <span data-unit="temp">°C</span></th>
+                <th>Wind <span data-unit="wind">kt</span></th>
+                <th>Dir °</th>
+                <th>VV</th>
+                <th>RH %</th>
+                <th>Mix g/kg</th>
+                <th>CAPE</th>
+                <th>CIN</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel skew-panel">
+        <div class="panel-heading compact">
+          <div>
+            <h2>Minimal Skew‑T Log‑P</h2>
+            <p>Strict display: environmental T, dew point, parcel trace, and height markers only.</p>
+          </div>
+          <div class="chart-controls">
+            <button data-zoom="in">Zoom +</button>
+            <button data-zoom="out">Zoom −</button>
+            <button id="resetViewBtn">Reset</button>
+          </div>
+        </div>
+        <svg id="skewT" role="img" aria-label="Skew-T diagram"></svg>
+      </section>
+
+      <section class="panel hodo-panel">
+        <div class="panel-heading compact">
+          <div>
+            <h2>Dynamic Hodograph</h2>
+            <p>Wind edits instantly reshape the interpolated, height-gradient curve.</p>
+          </div>
+        </div>
+        <div class="storm-controls">
+          <label>Storm motion dir °<input id="stormDir" type="number" min="0" max="360" step="1"></label>
+          <label>Storm speed kt<input id="stormSpeed" type="number" min="0" max="120" step="1"></label>
+        </div>
+        <svg id="hodograph" role="img" aria-label="Hodograph"></svg>
+      </section>
+
+      <section class="panel params-panel">
+        <div class="panel-heading compact">
+          <div>
+            <h2>Real-Time Parameters</h2>
+            <p>Auto-computed from the profile and storm motion.</p>
+          </div>
+        </div>
+        <div id="paramsGrid" class="params-grid"></div>
+        <div class="note">Calculations are simplified but constrained for plausible, educational/fun use—not operational forecasting.</div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="randomDialog" class="modal">
+    <form method="dialog">
+      <div class="modal-head">
+        <h2>Generate Random Sounding</h2>
+        <button value="cancel" aria-label="Close">×</button>
+      </div>
+      <label>Atmosphere mode
+        <select id="randomMode">
+          <option value="general">General random atmosphere</option>
+          <option value="severe">Severe-weather biased</option>
+          <option value="tornado">Tornado-favorable</option>
+        </select>
+      </label>
+      <label>Custom tornado significance scale: <strong id="sigValue">12</strong>/20
+        <input id="sigScale" type="range" min="1" max="20" value="12">
+      </label>
+      <p class="modal-copy">Higher values increase CAPE, low-level shear, SRH, directional shear, favorable lapse rates, and lower LCLs while preserving plausible atmospheric relationships.</p>
+      <menu>
+        <button value="cancel">Cancel</button>
+        <button id="generateBtn" value="default" class="primary">Generate</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <div id="tooltip" class="tooltip" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
